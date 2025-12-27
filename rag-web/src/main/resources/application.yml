@@ -1,0 +1,65 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: rag-web
+  jwt:
+    secret: "tT2xG4pL8qN0vB3dR5yH9uJ1mK4oP7iU2wE6zA0cF9hX8bV3nM5qS8"
+  zhipu:
+    api:
+      key: "c7a6e3ad765a45e8a8b2b111b8eaccef.onFnqakfmGK5ADcx"
+      url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+
+  datasource:
+    # 核心1：添加rewriteBatchedStatements=true
+    url: jdbc:postgresql://localhost:5432/postgres?useUnicode=true&characterEncoding=utf8&ssl=false&rewriteBatchedStatements=true
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: 123456
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 15MB
+      max-request-size: 100MB
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.batch_size: 50 #批量插入的最大数
+        format_sql: true # 格式化SQL
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        # 核心3：开启插入语句排序，支持批量合并
+        order_inserts: true
+        # 核心4：仅事务提交时刷库，攒批生效
+        flush_mode: COMMIT
+        # 打印参数绑定日志（便于调试）
+        type:
+          descriptor:
+            sql:
+              BasicBinder: true
+  #  redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ""
+      database: 0
+  
+  mvc:
+    static-path-pattern: /static/**
+  web:
+    resources:
+      static-locations: classpath:/static/
+document:
+  storage:
+    path: "D:/document/"
+    max-size: 15728640 # 15MB（和multipart配置一致）
+    allowed-types: pdf,doc,docx,txt
+mybatis:
+  type-aliases-package: com.rag.ragweb.pojo
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:com/rag/ragweb/mapper/*.xml

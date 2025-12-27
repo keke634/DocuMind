@@ -1,0 +1,221 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 264241152 bytes for G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3548), pid=29596, tid=27304
+#
+# JRE version:  (17.0.11+7) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (17.0.11+7-LTS-207, mixed mode, emulated-client, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:TieredStopAtLevel=1 -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dspring.jmx.enabled=true -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true -Dmanagement.endpoints.jmx.exposure.include=* -javaagent:D:\idea\idea2025\IntelliJ IDEA 2025.2.4\lib\idea_rt.jar=58552 -Dfile.encoding=UTF-8 com.rag.RagWebApplication
+
+Host: 13th Gen Intel(R) Core(TM) i5-13500HX, 14 cores, 15G,  Windows 11 , 64 bit Build 22621 (10.0.22621.5415)
+Time: Fri Dec 19 17:36:48 2025  Windows 11 , 64 bit Build 22621 (10.0.22621.5415) elapsed time: 0.010913 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002324bebe810):  JavaThread "Unknown thread" [_thread_in_vm, id=27304, stack(0x0000006262e00000,0x0000006262f00000)]
+
+Stack: [0x0000006262e00000,0x0000006262f00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x679cca]
+V  [jvm.dll+0x7da13d]
+V  [jvm.dll+0x7dba83]
+V  [jvm.dll+0x7dc0f3]
+V  [jvm.dll+0x2449af]
+V  [jvm.dll+0x676ce9]
+V  [jvm.dll+0x66b852]
+V  [jvm.dll+0x3018d6]
+V  [jvm.dll+0x308e76]
+V  [jvm.dll+0x3596ee]
+V  [jvm.dll+0x35991f]
+V  [jvm.dll+0x2d89a8]
+V  [jvm.dll+0x2d9914]
+V  [jvm.dll+0x7ac6b1]
+V  [jvm.dll+0x366f61]
+V  [jvm.dll+0x78b609]
+V  [jvm.dll+0x3ec22f]
+V  [jvm.dll+0x3ede61]
+C  [jli.dll+0x5297]
+C  [ucrtbase.dll+0x29333]
+C  [KERNEL32.DLL+0x1259d]
+C  [ntdll.dll+0x5af78]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007fff77a67a18, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x000002324bf26480 GCTaskThread "GC Thread#0" [stack: 0x0000006262f00000,0x0000006263000000] [id=4620]
+  0x000002324bf36f60 ConcurrentGCThread "G1 Main Marker" [stack: 0x0000006263000000,0x0000006263100000] [id=19584]
+  0x000002324bf37970 ConcurrentGCThread "G1 Conc#0" [stack: 0x0000006263100000,0x0000006263200000] [id=23168]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007fff77299497]
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000002324beb9eb0] Heap_lock - owner thread: 0x000002324bebe810
+
+Heap address: 0x0000000704600000, size: 4026 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+<Empty>
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x0000000704600000, 0x0000000800000000)
+  region size 2048K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007fff77683559]
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Events (1 events):
+Event: 0.007 Loaded shared library D:\SoftTest\jdk17.0.11\bin\java.dll
+
+
+Dynamic libraries:
+0x00007ff685910000 - 0x00007ff685920000 	D:\SoftTest\jdk17.0.11\bin\java.exe
+0x00007ff864930000 - 0x00007ff864b48000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ff8641d0000 - 0x00007ff864294000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ff861dc0000 - 0x00007ff862193000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ff861ca0000 - 0x00007ff861db1000 	C:\Windows\System32\ucrtbase.dll
+0x00007ff80e980000 - 0x00007ff80e999000 	D:\SoftTest\jdk17.0.11\bin\jli.dll
+0x00007ff863590000 - 0x00007ff863641000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ff864320000 - 0x00007ff8643c7000 	C:\Windows\System32\msvcrt.dll
+0x00007ff80e960000 - 0x00007ff80e97b000 	D:\SoftTest\jdk17.0.11\bin\VCRUNTIME140.dll
+0x00007ff864120000 - 0x00007ff8641c8000 	C:\Windows\System32\sechost.dll
+0x00007ff862520000 - 0x00007ff862548000 	C:\Windows\System32\bcrypt.dll
+0x00007ff864590000 - 0x00007ff8646a8000 	C:\Windows\System32\RPCRT4.dll
+0x00007ff863b90000 - 0x00007ff863d42000 	C:\Windows\System32\USER32.dll
+0x00007ff862450000 - 0x00007ff862476000 	C:\Windows\System32\win32u.dll
+0x00007ff863560000 - 0x00007ff863589000 	C:\Windows\System32\GDI32.dll
+0x00007ff8518c0000 - 0x00007ff851b5c000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.22621.6060_none_2712eda17382d24b\COMCTL32.dll
+0x00007ff861a40000 - 0x00007ff861b5b000 	C:\Windows\System32\gdi32full.dll
+0x00007ff862480000 - 0x00007ff86251a000 	C:\Windows\System32\msvcp_win.dll
+0x00007ff856a90000 - 0x00007ff856a9a000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ff863b40000 - 0x00007ff863b71000 	C:\Windows\System32\IMM32.DLL
+0x00007ff8141c0000 - 0x00007ff8141cc000 	D:\SoftTest\jdk17.0.11\bin\vcruntime140_1.dll
+0x00007fffe3da0000 - 0x00007fffe3e2e000 	D:\SoftTest\jdk17.0.11\bin\msvcp140.dll
+0x00007fff76fb0000 - 0x00007fff77b90000 	D:\SoftTest\jdk17.0.11\bin\server\jvm.dll
+0x00007ff8643f0000 - 0x00007ff8643f8000 	C:\Windows\System32\PSAPI.DLL
+0x00007ff839e20000 - 0x00007ff839e29000 	C:\Windows\SYSTEM32\WSOCK32.dll
+0x00007ff863650000 - 0x00007ff8636c1000 	C:\Windows\System32\WS2_32.dll
+0x00007ff859e80000 - 0x00007ff859eb4000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ff8609f0000 - 0x00007ff860a08000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ff80e3a0000 - 0x00007ff80e3aa000 	D:\SoftTest\jdk17.0.11\bin\jimage.dll
+0x00007ff85efe0000 - 0x00007ff85f213000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ff863d70000 - 0x00007ff864101000 	C:\Windows\System32\combase.dll
+0x00007ff8644b0000 - 0x00007ff864588000 	C:\Windows\System32\OLEAUT32.dll
+0x00007ff8325f0000 - 0x00007ff832622000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ff862550000 - 0x00007ff8625cb000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ff85af90000 - 0x00007ff85af9e000 	D:\SoftTest\jdk17.0.11\bin\instrument.dll
+0x00007fffe40a0000 - 0x00007fffe40c5000 	D:\SoftTest\jdk17.0.11\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;D:\SoftTest\jdk17.0.11\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.22621.6060_none_2712eda17382d24b;D:\SoftTest\jdk17.0.11\bin\server
+
+VM Arguments:
+jvm_args: -XX:TieredStopAtLevel=1 -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dspring.jmx.enabled=true -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true -Dmanagement.endpoints.jmx.exposure.include=* -javaagent:D:\idea\idea2025\IntelliJ IDEA 2025.2.4\lib\idea_rt.jar=58552 -Dfile.encoding=UTF-8 
+java_command: com.rag.RagWebApplication
+java_class_path (initial): D:\java\idea_projects\DocuMind\rag-web\target\classes;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\springframework\boot\spring-boot-starter-data-jpa\3.2.0\spring-boot-starter-data-jpa-3.2.0.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\springframework\boot\spring-boot-starter-aop\3.2.0\spring-boot-starter-aop-3.2.0.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\springframework\spring-aop\6.1.1\spring-aop-6.1.1.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\aspectj\aspectjweaver\1.9.20.1\aspectjweaver-1.9.20.1.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\springframework\boot\spring-boot-starter-jdbc\3.2.0\spring-boot-starter-jdbc-3.2.0.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\springframework\spring-jdbc\6.1.1\spring-jdbc-6.1.1.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\hibernate\orm\hibernate-core\6.3.1.Final\hibernate-core-6.3.1.Final.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\hibernate\common\hibernate-commons-annotations\6.0.6.Final\hibernate-commons-annotations-6.0.6.Final.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\io\smallrye\jandex\3.1.2\jandex-3.1.2.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\net\bytebuddy\byte-buddy\1.14.10\byte-buddy-1.14.10.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\jakarta\xml\bind\jakarta.xml.bind-api\4.0.1\jakarta.xml.bind-api-4.0.1.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\jakarta\activation\jakarta.activation-api\2.1.2\jakarta.activation-api-2.1.2.jar;D:\java\maven\apache-maven-3.8.9\mvn-repo\org\glassfish\jaxb\jaxb-runtime\4.0.4\jaxb-runtime-4
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 11                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+     bool ManagementServer                         = true                                      {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 4221566976                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 0                                      {pd product} {ergonomic}
+     bool ProfileInterpreter                       = false                                  {pd product} {command line}
+    uintx ProfiledCodeHeapSize                     = 0                                      {pd product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4221566976                             {manageable} {ergonomic}
+     intx TieredStopAtLevel                        = 1                                         {product} {command line}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=D:\SoftTest\jdk17.0.11
+CLASSPATH=.;D:\SoftTest\jdk17.0.11\lib\dt.jar;D:\SoftTest\jdk17.0.11\lib\tools.jar;
+PATH=D:\linux\VMwareWorkstationpro\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;D:\常用\桌面\bin\;C:\Windows\system32;D:\SoftTest\jdk17.0.11\bin;D:\SoftTest\jdk17.0.11\jre\bin;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Bandizip\;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;D:\mysql\MySQL Server 8.0\bin;C:\Program Files\dotnet\;D:\java\maven\apache-maven-3.8.9\bin;D:\vue\Node.js\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;D:\python\python3.12.4\Scripts\;D:\python\python3.12.4\;C:\Users\吾物吾\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\吾物吾\AppData\Local\Programs\Python\Python312\;C:\Users\吾物吾\.cargo\bin;D:\mysql\MySQL Shell 8.0\bin\;C:\Users\吾物吾\AppData\Local\Microsoft\WindowsApps;D:\python\python.3.13.1\Scripts\;D:\python\python.3.13.1\;D:\python\PyCharm 2024.3.5\bin;;D:\Microsoft VS Code\Microsoft VS Code\bin;C:\Users\吾物吾\AppData\Roaming\npm;C:\Users\吾物吾\AppData\Local\Programs\Microsoft VS Code\bin
+USERNAME=吾物吾
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 191 Stepping 2, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 22621 (10.0.22621.5415)
+OS uptime: 0 days 4:10 hours
+Hyper-V role detected
+
+CPU: total 14 (initial active 14) (10 cores per cpu, 2 threads per core) family 6 model 191 stepping 2 microcode 0x35, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv
+
+Memory: 4k page, system-wide physical 16103M (3621M free)
+TotalPageFile size 65255M (AvailPageFile size 248M)
+current process WorkingSet (physical memory assigned to process): 12M, peak: 12M
+current process commit charge ("private bytes"): 62M, peak: 313M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (17.0.11+7-LTS-207) for windows-amd64 JRE (17.0.11+7-LTS-207), built on Mar 11 2024 19:01:50 by "mach5one" with MS VC++ 17.6 (VS2022)
+
+END.

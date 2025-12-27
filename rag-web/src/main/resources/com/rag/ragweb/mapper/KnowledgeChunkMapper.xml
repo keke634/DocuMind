@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 核心：namespace必须和Mapper接口的全类名完全一致 -->
+<mapper namespace="com.rag.ragweb.mapper.KnowledgeChunkMapper">
+    <select id="findChunkByUserUUID" resultType="KnowledgeChunk">
+        SELECT id,
+               document_id,
+               chunk_index,
+               content,
+               metadata,
+               similarity_score,
+               create_time
+        FROM knowledge_chunk
+        WHERE user_uuid = #{userUUID}
+          and is_valid = 1
+--         @formatter:off
+        ORDER BY <![CDATA[vector <=> CAST(#{targetVector} AS vector)]]> LIMIT 5
+--         @formatter:on
+    </select>
+</mapper>
