@@ -1,6 +1,7 @@
 package com.rag.ragweb.interceptor;
 
 import com.itheima.ragcommon.ThreadLocal.UserData;
+import com.itheima.ragcommon.constants.RagReturnCode;
 import com.itheima.ragcommon.pojo.User;
 import com.itheima.ragcommon.utils.JwtUtils;
 import com.rag.ragweb.repository.RegisterLoginRepository;
@@ -21,6 +22,19 @@ import java.util.UUID;
 @Component
 @Slf4j
 public class TokenInterceptor implements HandlerInterceptor {
+    private static final String LOGIN_URI = "/login";
+    private static final String REGISTER_URI = "/register";
+    private static final String CLAIMS_USERNAME = "username";
+    private static final String CLAIMS_NAME = "name";
+    private static final String CLAIMS_PHONE = "phone";
+    private static final String CLAIMS_UUID = "uuid";
+    private static final String TIP_NO_TOKEN = "未登录，请先进行登录再执行此操作";
+    private static final String TIP_JWT_EXPIRED = "jwt令牌过期，请重新登录";
+    private static final String TIP_JWT_INVALID = "jwt令牌无效，请重新登录";
+    private static final String TIP_JWT_VERIFY_FAIL = "jwt令牌验证失败";
+    private static final String RESPONSE_CHARSET = "UTF-8";
+    private static final String RESPONSE_CONTENT_TYPE = "text/plain;charset=UTF-8";
+
     @Autowired
     private JwtUtils jwtUtils;
     @Autowired
@@ -29,7 +43,7 @@ public class TokenInterceptor implements HandlerInterceptor {
 
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws IOException {
         String requestURI = request.getRequestURI();
-        if (requestURI.contains("/login") || requestURI.contains("/register")) {
+        if (requestURI.contains(LOGIN_URI) || requestURI.contains(REGISTER_URI)) {
             log.info("进入login，放行");
             return true;
         }
@@ -37,35 +51,35 @@ public class TokenInterceptor implements HandlerInterceptor {
         log.info("获取到的token{}", token);
         //token为空时
         if (token == null || token.isEmpty()) {
-            response.setStatus(401);
-            response.getWriter().write("未登录，请先进行登录再执行此操作");
+            response.setStatus(RagReturnCode.AUTH_ERROR.getCode());
+            response.getWriter().write(TIP_NO_TOKEN);
             return false;
         }
         //token不为空，解析token来验证
         try {
             Claims claims = jwtUtils.parseJwt(token);
-            String userName = claims.get("username", String.class);
-            String name = claims.get("name", String.class);
-            String phone = claims.get("phone", String.class);
-            String uuidStr = claims.get("uuid", String.class);
+            String userName = claims.get(CLAIMS_USERNAME, String.class);
+            String name = claims.get(CLAIMS_NAME, String.class);
+            String phone = claims.get(CLAIMS_PHONE, String.class);
+            String uuidStr = claims.get(CLAIMS_UUID, String.class);
             UUID uuid = UUID.fromString(uuidStr);
-            request.setAttribute("username", userName);
-            request.setAttribute("name", name);
-            request.setAttribute("phone", phone);
-            request.setAttribute("uuid", uuid);
+            request.setAttribute(CLAIMS_USERNAME, userName);
+            request.setAttribute(CLAIMS_NAME, name);
+            request.setAttribute(CLAIMS_PHONE, phone);
+            request.setAttribute(CLAIMS_UUID, uuid);
             Optional<User> entityUser = registerLoginRepository.findByUserUUID(uuid);
             //把从数据库查询到的用户信息通过threadlocal存储
             entityUser.ifPresent(UserData::setUserData);
         } catch (ExpiredJwtException e) {
-            setErrorResponse(response, 401, "jwt令牌过期，请重新登录");
+            setErrorResponse(response, RagReturnCode.AUTH_ERROR.getCode(), TIP_JWT_EXPIRED);
             return false;
         } catch (io.jsonwebtoken.security.SignatureException e) {  // 使用JJWT的SignatureException
             // 签名验证失败
-            setErrorResponse(response, 401, "jwt令牌无效，请重新登录");
+            setErrorResponse(response, RagReturnCode.AUTH_ERROR.getCode(), TIP_JWT_INVALID);
             return false;
         } catch (Exception e) {
             // 其他异常
-            setErrorResponse(response, 401, "jwt令牌验证失败");
+            setErrorResponse(response, RagReturnCode.AUTH_ERROR.getCode(), TIP_JWT_VERIFY_FAIL);
             return false;
         }
         return true;
@@ -74,9 +88,9 @@ public class TokenInterceptor implements HandlerInterceptor {
     //设置response响应
     private void setErrorResponse(HttpServletResponse response, Integer status, String message) throws IOException {
         //设置response的编码格式，不设置会乱码
-        response.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding(RESPONSE_CHARSET);
         // 告诉客户端响应的内容类型和编码
-        response.setContentType("text/plain;charset=UTF-8");
+        response.setContentType(RESPONSE_CONTENT_TYPE);
         response.setStatus(status);
         response.getWriter().write(message);
         //getWriter()方法是调用输出流，输出流中，我们返回的内容是不会直接发给客户端的，

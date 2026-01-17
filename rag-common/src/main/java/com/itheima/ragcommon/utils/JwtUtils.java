@@ -13,9 +13,12 @@ import java.util.Map;
 
 @Component
 public class JwtUtils {
-    private static final long EXPIRATION_TIME = 24 * 60 * 60 * 1000;//24小时
+
     private final String secret;
     private final SecretKey key;
+    @Value("${spring.jwt.expiration}")
+    private Long EXPIRATION_TIME;//24小时
+
 
     //构造器，其实就是类的有参构造,因为这个是bean，
     // bean创建的时候默认不会给里面的属性赋值，但这里需要secret有值才能创建jwt令牌，

@@ -5,11 +5,7 @@ spring:
     name: rag-web
   jwt:
     secret: "tT2xG4pL8qN0vB3dR5yH9uJ1mK4oP7iU2wE6zA0cF9hX8bV3nM5qS8"
-  zhipu:
-    api:
-      key: "c7a6e3ad765a45e8a8b2b111b8eaccef.onFnqakfmGK5ADcx"
-      url: https://open.bigmodel.cn/api/paas/v4/chat/completions
-
+    expiration: 86400000
   datasource:
     # 核心1：添加rewriteBatchedStatements=true
     url: jdbc:postgresql://localhost:5432/postgres?useUnicode=true&characterEncoding=utf8&ssl=false&rewriteBatchedStatements=true
@@ -58,8 +54,34 @@ document:
     path: "D:/document/"
     max-size: 15728640 # 15MB（和multipart配置一致）
     allowed-types: pdf,doc,docx,txt
+    split-sign: "," #用于把allowed-types切割的的符号（因为到时要判断文件类型，是把allowed-types类型存到一个列表中），这里是逗号
 mybatis:
   type-aliases-package: com.rag.ragweb.pojo
   configuration:
     map-underscore-to-camel-case: true
   mapper-locations: classpath*:com/rag/ragweb/mapper/*.xml
+#文本分块的参数
+chunk:
+  max-length: 300 #每块最大长度
+  overlap-length: 50 #每块与上一块重叠的长度
+  step: 250 #步长
+redis:
+  timeout: 3600
+zhipu:
+  api:
+    key: "c7a6e3ad765a45e8a8b2b111b8eaccef.onFnqakfmGK5ADcx"
+    url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+    model: glm-4-flash
+    temperature: 0.7 #模型温度值
+    max-token: 2048 #最大token
+    stream: false #是否流式回答
+  prompt:
+    system-prefix: "请严格按照以下文档内容来回答,不准编造信息"
+    document-start-mark: "=========参考文档开始========"
+    document-end-mark: "=========参考文档结束========"
+    empty-doc-prompt: "无相关文档，请以现有知识库来回答此内容"
+    success-msg: "模型思考完成"
+    error-api-fail: "API调用失败，响应码：%s"
+    error-api-exception: "API调用异常：%s"
+  history:
+    max-count: 5 #历史问答最大保存数
